@@ -1,0 +1,396 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@500;600;700&display=swap');
+
+
+
+:root{
+    --blanco:        #ffffff;
+    --rosa-fuerte:   #d6336c;   /* Color principal (botones, titulos importantes) */
+    --rosa-claro:    #fbe9eb;   /* Fondos suaves */
+    --rosa-medio:    #fed0cc;   /* Fondos de secciones / detalles */
+    --texto-oscuro:  #3a2b2e;   /* Color de texto general */
+    --gris-suave:    #8a7d80;   /* Texto secundario */
+
+    --fuente-texto:   'Poppins', sans-serif;
+    --fuente-titulo:  'DM Serif Display', serif;
+    --fuente-script:  'Dancing Script', cursive;
+
+    --radio-borde: 16px;
+    --sombra: 0 8px 24px rgba(214, 51, 108, 0.12);
+}
+
+body { font-family: 'Poppins', sans-serif; margin: 50; background: #ffffff;}
+
+
+.encabezado {                                    
+    display: flex;
+    align-items:center;                           
+    justify-content: space-between;
+    padding: 10px 70px;
+}
+.encabezado .Logo { width: 200px; }
+.encabezado nav { display: flex; gap: 0; }
+.encabezado nav a {
+    text-decoration: none;
+    color: #2b2b3a;
+    font-weight: 500;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    margin-right: 78px;
+}
+
+.encabezado nav a:hover,
+.encabezado nav a.activo {
+    color: #d6457f;
+    border-bottom-color: #d6457f;
+}
+
+.pie { background: #f6e6ee; padding: 50px 80px 20px; }
+.pie-columnas {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+.pie h3 { font-size: 1rem; font-weight: 600; margin-bottom: 16px; }
+.pie p { margin-bottom: 10px; }
+
+
+.redes { display: flex; gap: 12px; }
+.redes a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fdf8ee;
+    color: #2b2b3a;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+.redes a:hover { background: #d6457f; color: white; }
+
+
+.suscripcion { display: flex; gap: 10px; }
+.suscripcion input {
+    width: 260px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #f3d3df;
+}
+.suscripcion button {
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    background: #b5174a;
+    color: white;
+    cursor: pointer;
+}
+.suscripcion button:hover { background: #8f1239; }
+
+
+.pie-marca {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid #e5cdd8;
+    color: #8a7d85;
+}
+.pie-marca img { width: 28px; opacity: 0.7; }
+
+.banner-1 {
+    text-align: 50px;
+    font-family:'DM Serif Display', serif;
+    padding: 60px 20px;
+}
+
+
+.banner-1 {  
+    background-color: #fed0cc; 
+}
+
+.banner-2 {
+    text-align:justify;
+    font-family:'DM Serif Display', serif;
+    padding: 60px 20px;
+}
+
+.banner-2 {
+    background-color: #fed0cc;
+}
+
+.Our-product {
+    text-align: center;
+    padding: 10px;
+}
+
+.Our-product h4 {
+    margin: 10px 0 0;
+}
+
+.Our-product h2 {
+    margin: 0 0 30px;
+}
+.products {
+    display:grid;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    justify-content:center;
+    justify-items: center;
+    column-gap: 50px;
+    row-gap: 12px;
+}
+
+.products li {
+    list-style: none;
+}
+
+.Our-garan {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    padding: 30px 20px;
+}
+
+.Our-garan div {
+    text-align: center;
+}
+
+.Our-garan h4,
+.Our-garan h6 {
+    margin: 0 0 3px;
+}
+
+.Our-garan h6 {
+    text-decoration:none;
+    color: #8a7d80;
+    font-weight: normal;
+}
+
+.Our-product,
+.banner-2,
+.Our-garan {
+    margin-top: 50px;
+}
+
+.Our-garan,
+.pie {
+    margin-top: 25px;
+}
+
+.titulos {
+    text-align: center;
+    padding: 10px;
+}
+
+.titulos h3 {
+    margin: 10px 0 0;
+}
+
+.titulos h2 {
+    margin: 0 0 30px;
+}
+
+.titulos {
+    background-color: #fed0cc;
+}
+
+.modulos {
+    text-align: center;
+}
+
+.filtros {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.post {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+.producto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.producto li {
+    list-style:none;
+}
+
+.post,
+.pie {
+    margin-top: 100px;
+}
+
+.Who {
+    text-align: center;    
+}
+
+.Who h3 { 
+    margin: 10px 0 0;
+}
+
+.Who h2 {
+    margin: 0 0 30px;
+}
+
+.Who {
+    background-color: #fed0cc;
+    padding: 6px 20px;
+}
+
+.nosotros {
+    text-align: center;
+    padding: 30px;
+}
+
+.mision {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.vision {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.nosotros,
+.mision {
+    margin-top: 0%;
+}
+
+.cuenta {
+    max-width: 520px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    background: #fffaf3;
+    border-radius: 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.cuenta h2,
+.cuenta .subtitulo {
+    text-align: center;
+}
+
+.cuenta h2 {
+    margin: 0 0 8px;
+}
+
+.cuenta .subtitulo {
+    margin: 0 0 24px;
+    color: #8a7d85;
+}
+
+.campo {
+    margin-bottom: 18px;
+}
+
+
+.campo input:focus {
+    outline: none;
+    border-color: #d6457f;
+}
+
+.fila {
+    display: flex;
+    gap: 16px;
+}
+
+.fila .campo {
+    flex: 1;
+}
+
+.boton-registro {
+    width: 100%;
+    padding: 14px;
+}
+
+.error {
+    margin: 4px 0 0;
+    color: #b5174a;
+    font-size: 0.85rem;
+}
+
+.exito {
+    text-align: center;
+    color: #2e7d32;
+}
+
+.separador {
+    margin: 20px 0 12px;
+    text-align: center;
+    color: #8a7d85;
+}
+
+.iniciar {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.iniciar a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.Session {
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    background: white;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+
+.logo-session{
+    width: 70px;
+}
+
+.lema {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.campo-inicio {
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.campo-inicio label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.campo-inicio input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.Session a {
+    color: black;
+}
+
+.error {
+    margin: 4px 0 0;
+    color: #b5174a;
+    font-size: 0.85rem;
+}
+
+.exito {
+    color: #2e7d32;
+}
