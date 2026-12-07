@@ -19,7 +19,7 @@
     --sombra: 0 8px 24px rgba(214, 51, 108, 0.12);
 }
 
-body { font-family: 'Poppins', sans-serif; margin: 50; background: #ffffff;}
+body { font-family: 'Poppins', sans-serif; margin: 0; background: #ffffff;}
 
 
 .encabezado {                                    
@@ -105,7 +105,7 @@ body { font-family: 'Poppins', sans-serif; margin: 50; background: #ffffff;}
 .pie-marca img { width: 28px; opacity: 0.7; }
 
 .banner-1 {
-    text-align: 50px;
+    text-align: center;
     font-family:'DM Serif Display', serif;
     padding: 60px 20px;
 }
@@ -393,4 +393,89 @@ body { font-family: 'Poppins', sans-serif; margin: 50; background: #ffffff;}
 
 .exito {
     color: #2e7d32;
+}
+
+/* ===== Base: imágenes flexibles ===== */
+img { max-width: 100%; height: auto; }
+
+/* ===== Tablet (hasta 992px) ===== */
+@media (max-width: 992px) {
+    .encabezado { padding: 10px 30px; }
+    .encabezado nav a { margin-right: 30px; }
+
+    .pie { padding: 40px 30px 20px; }
+
+    .Our-garan { gap: 30px; flex-wrap: wrap; }
+
+    .post { margin-top: 60px; gap: 30px; }
+}
+
+/* ===== Celular grande (hasta 768px) ===== */
+@media (max-width: 768px) {
+    /* Encabezado: logo arriba, menú abajo */
+    .encabezado {
+        flex-direction: column;
+        gap: 12px;
+        padding: 10px 20px;
+    }
+    .encabezado nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 20px;
+    }
+    .encabezado nav a { margin-right: 0; }
+
+    /* Banners */
+    .banner-1,
+    .banner-2 { padding: 40px 20px; }
+
+    /* Productos: scroll horizontal en vez de salirse de la pantalla */
+    .products {
+        justify-content: start;
+        overflow-x: auto;
+        column-gap: 24px;
+        padding: 0 20px 10px;
+    }
+
+    /* Garantías en columna */
+    .Our-garan {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+
+    /* Filtros que bajen de línea */
+    .filtros { flex-wrap: wrap; gap: 10px; }
+
+    /* Pie de página */
+    .pie { padding: 30px 20px 20px; }
+    .pie-columnas { flex-direction: column; gap: 28px; }
+    .pie-marca { flex-direction: column; text-align: center; }
+
+    .post,
+    .pie { margin-top: 40px; }
+}
+
+/* ===== Celular pequeño (hasta 480px) ===== */
+@media (max-width: 480px) {
+    .suscripcion { width: 100%; }
+    .suscripcion input { width: auto; flex: 1; min-width: 0; }
+
+    /* Formulario de registro */
+    .cuenta {
+        margin: 20px 16px;
+        padding: 24px 20px;
+    }
+    .fila { flex-direction: column; gap: 0; }
+
+    /* Inicio de sesión */
+    .Session {
+        margin: 20px 16px;
+        padding: 24px 20px;
+    }
+
+    .mision,
+    .vision { padding: 24px 16px; }
+
+    .nosotros { padding: 20px 16px; }
 }
