@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class Sesioncontroller extends Controller
@@ -26,6 +27,13 @@ class Sesioncontroller extends Controller
         'max'            => 'El campo :attribute no puede superar :max caracteres.',
     ]);
 
-    return back()->with('exito', 'Datos válidos');
+    if (Auth::attempt(($request->only('cedula', 'password')))) {
+        $request->session()->regenerate();
+        return redirect()->intended('/inicio');
+    }
+
+    return back()
+    ->withErrors(['cedula' => 'cedula o contraseña incorrecta.'])
+    ->onlyInput('cedula');
 }
 }

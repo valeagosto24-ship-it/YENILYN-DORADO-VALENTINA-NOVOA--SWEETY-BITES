@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\User;
 
 class Registrocontroller extends Controller
 { 
@@ -19,8 +20,8 @@ class Registrocontroller extends Controller
         $request->validate([
             'nombres'    => 'required|max:50|regex:/^[\pL\s]+$/u', 
             'apellidos'  => 'required|max:50|regex:/^[\pL\s]+$/u',
-            'cedula'     => 'required|numeric|digits_between:6,10', 
-            'correo'     => 'required|email|max:60',               
+            'cedula'     => 'required|numeric|digits_between:6,10|unique:users,cedula',
+            'correo'     => 'required|email|max:60|unique:users,email',             
             'nacimiento' => 'required|date|before:today',           
             'password'   => 'required|min:8|confirmed',             
         ], [
@@ -33,6 +34,16 @@ class Registrocontroller extends Controller
             'regex'     => 'El campo :attribute solo admite letras.',
             'before'    => 'La fecha debe ser anterior a hoy.',
             'confirmed' => 'Las contraseñas no coinciden.',
+            'unique'    => 'El campo :attribute ya está registrado.',
+        ]);
+
+        User::create([
+            'nombres' =>$request->nombres,
+            'apellido' =>$request->apellidos,
+            'fecha_nacimiento' =>$request->nacimiento,
+            'cedula' =>$request->cedula,
+            'email' =>$request->correo,
+            'password' =>$request->password,
         ]);
 
         return back()->with('exito', 'Registro exitoso');
