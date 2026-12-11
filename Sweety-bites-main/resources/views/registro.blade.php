@@ -9,7 +9,10 @@
     @if (session('exito'))
         <p class="exito">{{ session('exito') }}</p>
     @endif
-
+    @foreach ($errors->all() as $error)
+    <p>{{ $error }}</p>        
+    @endforeach
+   
     <form method="POST" action="{{ route('registro.guardar') }}">
         @csrf
 

@@ -2,34 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Producto;
+use App\Models\Categoria;
 
 class Productoscontroller extends Controller
 {
      public function index()
     {  
-        $nombreProductos= 'DELI';
-
-        $productos= [
-        'Postre de tres leches',
-        'Postre de granola',
-        'Pudin de chocolate',
-        'Fresas con crema',
-        'Especial de chocolate',
-     ];
-
-        $modulos= [
-            'Todos',
-            'Fríos',
-            'Chocolate',
-            'frutas',
-        ];
-
-        return view('productos', [
-            'nombreProductos'=> $nombreProductos,
-            'productos'=> $productos,
-            'modulos'=> $modulos       
-            
-    ]);
+    
+        $productos= Producto::all();
+        $categorias=Categoria::all();
+        return view('productos' , compact('productos', 'categorias'));
     }
 }

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +16,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+       $Todos = DB::table('categorias')->updateOrInsert([
+        'nombre' => 'Todos',
+       ]);
+       $Todos = DB::table('categorias')->where('nombre', 'Todos')->value('id');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+       DB::table('productos')->updateOrInsert(['nombre' => 'Fresas con crema'],
+       [
+        'categoria_Id' => $Todos,
+        'nombre' => 'Fresas con crema',
+        'precio' => 30000,
+        'imagen' => 'lupa.png', 
+       ]);
+
     }
 }

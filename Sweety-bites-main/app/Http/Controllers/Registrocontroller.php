@@ -16,6 +16,7 @@ class Registrocontroller extends Controller
     //Recibe los datos y los valida antes de aceptarlos
     public function guardar(Request $request)
     {
+    
         //Son las reglas de validación de cada campo 
         $request->validate([
             'nombres'    => 'required|max:50|regex:/^[\pL\s]+$/u', 
@@ -38,13 +39,14 @@ class Registrocontroller extends Controller
         ]);
 
         User::create([
-            'nombres' =>$request->nombres,
+            'name' =>$request->nombres,
             'apellido' =>$request->apellidos,
-            'fecha_nacimiento' =>$request->nacimiento,
+            'nacimiento' =>$request->nacimiento,
             'cedula' =>$request->cedula,
             'email' =>$request->correo,
             'password' =>$request->password,
         ]);
+
 
         return back()->with('exito', 'Registro exitoso');
     }
